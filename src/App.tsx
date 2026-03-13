@@ -1,15 +1,13 @@
-import { Routes, Route } from "react-router-dom";
-import { Layout } from "./components/Layout";
-import { PostList } from "./components/PostList";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<PostList />} />
-        {/* <Route path="post/:postId" element={<PostDetail />} /> */}
-      </Route>
-    </Routes>
+    <div className="bg-white py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <ScrollRestoration />
+        <Outlet />
+      </div>
+    </div>
   );
 }
 
